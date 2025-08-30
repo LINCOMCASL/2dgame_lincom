@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://p543irkt4ny"]
+
+[ext_resource type="Texture2D" uid="uid://btnc3uo2c0uqp" path="res://assets/比例转化后的素材/16_讲台_0.86...比例缩放.png" id="1_s3lyp"]
+
+[node name="Classroom_platform" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_s3lyp")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-75, 56, -7, 87, 72, 52, 5, 21)

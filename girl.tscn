@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cekky5ecw4ipe"]
+
+[ext_resource type="Texture2D" uid="uid://cju33kn7o6mca" path="res://assets/比例转化后的素材/10_女生-女生_0.64...比例缩放.png" id="1_265h6"]
+
+[node name="Girl" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_265h6")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-24, 59, -23, 76, 5, 75, 3, 58)

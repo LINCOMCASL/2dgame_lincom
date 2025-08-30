@@ -20,6 +20,14 @@ var direction_map = {
 # 这是一个标志位，用于在停止移动时，判断最终的待机方向
 var last_direction_is_up = false
 
+# --- 新增代码 ---
+# 在游戏启动时，设置玩家的初始位置
+func _ready():
+	# 将玩家的初始位置设置为一个安全的坐标，确保不与边界重叠
+	# 你需要根据你的场景背景和边界来调整这个坐标
+	position = Vector2(960, 600)
+# --- 新增代码结束 ---
+
 # 使用 _physics_process 来处理物理移动
 func _physics_process(delta):
 	velocity = move_direction * speed

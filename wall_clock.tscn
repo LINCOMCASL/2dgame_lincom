@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cs5p7a4m3kh5s"]
+
+[ext_resource type="Texture2D" uid="uid://b4xgflpb3nusg" path="res://assets/比例转化后的素材/03_时钟_1.18...比例而缩放.png" id="1_2h7fl"]
+
+[node name="Wall_clock" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_2h7fl")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-5, -5, -10, 4, 9, 7, 10, -4)

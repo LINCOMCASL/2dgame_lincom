@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://c21s2qecsfqdx"]
+
+[ext_resource type="Texture2D" uid="uid://bed1hovr876gw" path="res://assets/比例转化后的素材/17_桌子_单_1.165...比例缩放.png" id="1_r2mu0"]
+
+[node name="Desk" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_r2mu0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(1, 0)
+polygon = PackedVector2Array(-106, 45, -26, 84, 2, 72, 45, 91, 106, 60, -17, 8)

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://gv6xitgiijub"]
+
+[ext_resource type="Texture2D" uid="uid://cs2dm8jdiamke" path="res://assets/比例转化后的素材/02_水壶_1.5比例缩放.png" id="1_ae82y"]
+
+[node name="Pouring_pot" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ae82y")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-2, 17, 23, 18, 29, 14, 26, 7, 1, 7)

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://db7q7bw83hnnv"]
+
+[ext_resource type="Texture2D" uid="uid://daunpr83biesk" path="res://assets/比例转化后的素材/18_窗户_1.13...比例缩放.png" id="1_iu3xg"]
+
+[node name="Window" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_iu3xg")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-86, -76, 133, 10, 138, -16, -80, -98)

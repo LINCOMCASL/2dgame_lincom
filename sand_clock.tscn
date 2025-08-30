@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bbf2r6j3377xs"]
+
+[ext_resource type="Texture2D" uid="uid://dng16m1amfi6b" path="res://assets/比例转化后的素材/15_沙漏_0.8125比例缩放.png" id="1_0xxll"]
+
+[node name="Sand_clock" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0xxll")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-12, 12, -4, 16, 6, 16, 12, 13, 10, 9, -7, 8)

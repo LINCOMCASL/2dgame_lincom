@@ -1,6 +1,7 @@
-[gd_scene load_steps=40 format=3 uid="uid://7g64pvdajxpd"]
+[gd_scene load_steps=54 format=3 uid="uid://7g64pvdajxpd"]
 
 [ext_resource type="Script" path="res://player.gd" id="1_6na46"]
+[ext_resource type="Texture2D" uid="uid://260ha3xr4b4d" path="res://assets/比例转化后的素材/19_房间_1.33...比例缩放.png" id="1_k6nms"]
 [ext_resource type="Texture2D" uid="uid://ny18n7hpsh4a" path="res://assets/hellDiver_0_back.png" id="2_f3xv4"]
 [ext_resource type="Texture2D" uid="uid://cme5s07m6h3bf" path="res://assets/waiting/waiting_non_armed/frame1.png" id="3_5um52"]
 [ext_resource type="Texture2D" uid="uid://1yvwr7r6xs34" path="res://assets/waiting/waiting_non_armed/frame2.png" id="4_m73uo"]
@@ -36,10 +37,21 @@
 [ext_resource type="Texture2D" uid="uid://jg14fku47p5x" path="res://assets/run/run_non_armed/run_right/frame3.png" id="35_3q0yj"]
 [ext_resource type="Texture2D" uid="uid://blnuywk4ripa5" path="res://assets/run/run_non_armed/run_right/frame4.png" id="36_wiulh"]
 [ext_resource type="Texture2D" uid="uid://cgbspssmcv34p" path="res://assets/run/run_non_armed/run_right/frame9.png" id="37_fljgt"]
+[ext_resource type="PackedScene" uid="uid://c21s2qecsfqdx" path="res://desk.tscn" id="38_bdl28"]
 [ext_resource type="Texture2D" uid="uid://jqx30dfk3ixg" path="res://icon.svg" id="38_vnsvt"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rnj53"]
-size = Vector2(95, 128)
+[ext_resource type="PackedScene" uid="uid://c6gat5nqapjq6" path="res://blackboard.tscn" id="39_kfyf8"]
+[ext_resource type="PackedScene" uid="uid://p543irkt4ny" path="res://classroom_platform.tscn" id="40_y5fyp"]
+[ext_resource type="Texture2D" uid="uid://cqnj7u0ncykpa" path="res://assets/比例转化后的素材/17_单桌子_1.165...比例缩放.png" id="41_2duuu"]
+[ext_resource type="PackedScene" uid="uid://dcp5bvrodh4n8" path="res://lower_bookcase.tscn" id="42_chy5g"]
+[ext_resource type="Texture2D" uid="uid://p4waptke0ov6" path="res://assets/比例转化后的素材/17_单椅子与女孩__1.165...比例缩放.png" id="43_0k8n0"]
+[ext_resource type="PackedScene" uid="uid://5xtfayh83tuv" path="res://higher_bookcase.tscn" id="43_rp6my"]
+[ext_resource type="PackedScene" uid="uid://gv6xitgiijub" path="res://pouring_pot.tscn" id="44_cxide"]
+[ext_resource type="PackedScene" uid="uid://7m2smjtm84ky" path="res://notebook.tscn" id="45_dlcxc"]
+[ext_resource type="PackedScene" uid="uid://dhskdlxa73h78" path="res://mass_notes.tscn" id="46_eur7m"]
+[ext_resource type="PackedScene" uid="uid://bb5m1jfxok00u" path="res://rahmen.tscn" id="47_rujms"]
+[ext_resource type="PackedScene" uid="uid://cs5p7a4m3kh5s" path="res://wall_clock.tscn" id="48_xihgn"]
+[ext_resource type="PackedScene" uid="uid://bbf2r6j3377xs" path="res://sand_clock.tscn" id="49_q0aey"]
+[ext_resource type="PackedScene" uid="uid://db7q7bw83hnnv" path="res://window.tscn" id="50_p2lne"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_umb1v"]
 animations = [{
@@ -170,43 +182,131 @@ animations = [{
 }]
 
 [node name="main" type="Node2D"]
-position = Vector2(571, 314)
 
-[node name="Player" type="CharacterBody2D" parent="."]
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(960, 540)
+texture = ExtResource("1_k6nms")
+
+[node name="Boundaries" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Boundaries"]
+visibility_layer = 0
+polygon = PackedVector2Array(957, 432, 1640, 732, 1643, 333, 958, 34)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Boundaries"]
+polygon = PackedVector2Array(271, 731, 957, 434, 958, 33, 273, 334)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Boundaries"]
+polygon = PackedVector2Array(273, 731, 952, 1031, 956, 1075, 233, 764)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Boundaries"]
+polygon = PackedVector2Array(958, 1065, 1668, 755, 1642, 732, 957, 1032)
+
+[node name="SortableObjects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" type="CharacterBody2D" parent="SortableObjects"]
+position = Vector2(959, 601)
+scale = Vector2(1.56906, 1.56906)
 script = ExtResource("1_6na46")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
-position = Vector2(-1.5, 3)
-shape = SubResource("RectangleShape2D_rnj53")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SortableObjects/Player"]
 sprite_frames = SubResource("SpriteFrames_umb1v")
 animation = &"idle_front"
 frame_progress = 0.438761
 speed_scale = 2.5
 
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SortableObjects/Player"]
+polygon = PackedVector2Array(-14.6584, 50.9858, -1.91199, 54.1725, 14.6584, 50.3485, 12.1091, 35.0527, -11.4718, 33.7781)
+
+[node name="Desk" parent="SortableObjects" instance=ExtResource("38_bdl28")]
+position = Vector2(1059, 780)
+
+[node name="Notebook" parent="SortableObjects/Desk" instance=ExtResource("45_dlcxc")]
+position = Vector2(-19, -54)
+
+[node name="Rahmen" parent="SortableObjects/Desk" instance=ExtResource("47_rujms")]
+position = Vector2(2, -37)
+
+[node name="Desk6" parent="SortableObjects" instance=ExtResource("38_bdl28")]
+position = Vector2(1063, 591)
+
+[node name="Desk5" parent="SortableObjects" instance=ExtResource("38_bdl28")]
+position = Vector2(885, 680)
+
+[node name="Desk4" parent="SortableObjects" instance=ExtResource("38_bdl28")]
+position = Vector2(659, 765)
+
+[node name="Desk2" parent="SortableObjects" instance=ExtResource("38_bdl28")]
+position = Vector2(854, 865)
+
+[node name="Single_desk" type="StaticBody2D" parent="SortableObjects"]
+position = Vector2(1291, 675)
+
+[node name="Sprite2D" type="Sprite2D" parent="SortableObjects/Single_desk"]
+texture = ExtResource("41_2duuu")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SortableObjects/Single_desk"]
+polygon = PackedVector2Array(-107, 45, -27, 84, 36, 52, -21, 9)
+
+[node name="Mass_notes" parent="SortableObjects/Single_desk" instance=ExtResource("46_eur7m")]
+position = Vector2(-18, -50)
+
+[node name="Chair_with_gril" type="StaticBody2D" parent="SortableObjects"]
+position = Vector2(1331, 676)
+
+[node name="Sprite2D" type="Sprite2D" parent="SortableObjects/Chair_with_gril"]
+texture = ExtResource("43_0k8n0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SortableObjects/Chair_with_gril"]
+polygon = PackedVector2Array(-55, 70, 13, 99, 60, 75, -10, 46)
+
+[node name="Blackboard" parent="SortableObjects" instance=ExtResource("39_kfyf8")]
+position = Vector2(487, 437)
+
+[node name="Classroom_platform" parent="SortableObjects" instance=ExtResource("40_y5fyp")]
+position = Vector2(592, 643)
+
+[node name="Sand_clock" parent="SortableObjects/Classroom_platform" instance=ExtResource("49_q0aey")]
+position = Vector2(-3, -67)
+
+[node name="Lower_bookcase" parent="SortableObjects" instance=ExtResource("42_chy5g")]
+position = Vector2(845, 447)
+
+[node name="Higher_bookcase" parent="SortableObjects" instance=ExtResource("43_rp6my")]
+position = Vector2(982, 384)
+
+[node name="Pouring_pot" parent="SortableObjects/Higher_bookcase" instance=ExtResource("44_cxide")]
+position = Vector2(58, -76)
+
+[node name="Wall_clock" parent="SortableObjects" instance=ExtResource("48_xihgn")]
+position = Vector2(500, 292)
+
+[node name="Window" parent="SortableObjects" instance=ExtResource("50_p2lne")]
+position = Vector2(1352, 404)
+
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="TouchButton_DownLeft" type="TouchScreenButton" parent="UI"]
-position = Vector2(4, 514)
+position = Vector2(0, 952)
 texture_normal = ExtResource("38_vnsvt")
 
 [node name="TouchButton_DownRight" type="TouchScreenButton" parent="UI"]
-position = Vector2(1018, 514)
+position = Vector2(1792, 952)
 texture_normal = ExtResource("38_vnsvt")
 
 [node name="TouchButton_UpLeft" type="TouchScreenButton" parent="UI"]
 texture_normal = ExtResource("38_vnsvt")
 
 [node name="TouchButton_UpRight" type="TouchScreenButton" parent="UI"]
-position = Vector2(1024, 4)
+position = Vector2(1792, 0)
 texture_normal = ExtResource("38_vnsvt")
 
-[connection signal="pressed" from="UI/TouchButton_DownLeft" to="Player" method="_on_touch_button_down_left_pressed"]
-[connection signal="released" from="UI/TouchButton_DownLeft" to="Player" method="_on_touch_button_down_left_released"]
-[connection signal="pressed" from="UI/TouchButton_DownRight" to="Player" method="_on_touch_button_down_right_pressed"]
-[connection signal="released" from="UI/TouchButton_DownRight" to="Player" method="_on_touch_button_down_right_released"]
-[connection signal="pressed" from="UI/TouchButton_UpLeft" to="Player" method="_on_touch_button_up_left_pressed"]
-[connection signal="released" from="UI/TouchButton_UpLeft" to="Player" method="_on_touch_button_up_left_released"]
-[connection signal="pressed" from="UI/TouchButton_UpRight" to="Player" method="_on_touch_button_up_right_pressed"]
-[connection signal="released" from="UI/TouchButton_UpRight" to="Player" method="_on_touch_button_up_right_released"]
+[connection signal="pressed" from="UI/TouchButton_DownLeft" to="SortableObjects/Player" method="_on_touch_button_down_left_pressed"]
+[connection signal="released" from="UI/TouchButton_DownLeft" to="SortableObjects/Player" method="_on_touch_button_down_left_released"]
+[connection signal="pressed" from="UI/TouchButton_DownRight" to="SortableObjects/Player" method="_on_touch_button_down_right_pressed"]
+[connection signal="released" from="UI/TouchButton_DownRight" to="SortableObjects/Player" method="_on_touch_button_down_right_released"]
+[connection signal="pressed" from="UI/TouchButton_UpLeft" to="SortableObjects/Player" method="_on_touch_button_up_left_pressed"]
+[connection signal="released" from="UI/TouchButton_UpLeft" to="SortableObjects/Player" method="_on_touch_button_up_left_released"]
+[connection signal="pressed" from="UI/TouchButton_UpRight" to="SortableObjects/Player" method="_on_touch_button_up_right_pressed"]
+[connection signal="released" from="UI/TouchButton_UpRight" to="SortableObjects/Player" method="_on_touch_button_up_right_released"]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dcp5bvrodh4n8"]
+
+[ext_resource type="Texture2D" uid="uid://bx5istq7ty4pt" path="res://assets/比例转化后的素材/04_柜子_1_0.83...比例缩放.png" id="1_7jf4o"]
+
+[node name="Lower_bookcase" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_7jf4o")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-86, 80, -39, 102, 81, 52, 32, 28)
